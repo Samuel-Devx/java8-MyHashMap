@@ -14,9 +14,17 @@ public class MyHashMap <K,V>{
     }
 
     private boolean isequal(K key){
-        for(int i = 0; int <= buckets.length ; i++){
-
+        for(int i = 0; i < buckets.length ; i++){
+            Node<K, V> current = buckets[i];
+            while (current != null) {
+                if (current.getKey().equals(key)) {
+                    return true;
+                }else{
+                   current = current.getNodeNext();
+                }
+            }
         }
+        return false;
     }
     private void load(Node<K,V>[] buckets){
     }
